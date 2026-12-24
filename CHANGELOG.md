@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-24
+
+### Changed
+- Added a factory screenshot, process overview, offline quick start, and explicit simulation boundaries.
+- Updated the hash-pinned Playwright test dependency to 1.66.1.
+- Simulation pages and machine models remain unchanged.
+
 ## [0.1.1] - 2026-11-26
 
 ### Removed
@@ -30,6 +37,8 @@ that runs two complete SMT lines inside the hall.
 - `tools/check.py` gained a `--timeout` option (default unchanged at 30 s) because `factory.html`
   can take longer than that to load on software WebGL.
 
-[Unreleased]: https://github.com/sergiudanstan/smt-factory/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/sergiudanstan/smt-factory/compare/v0.1.2...HEAD
 [0.1.1]: https://github.com/sergiudanstan/smt-factory/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/sergiudanstan/smt-factory/releases/tag/v0.1.0
+
+[0.1.2]: https://github.com/sergiudanstan/smt-factory/compare/v0.1.1...v0.1.2
