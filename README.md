@@ -7,7 +7,37 @@
 
 Interactive 3D simulations of an SMT (surface-mount) assembly line, machine by machine, and an electronics plant built from the same machine models. Every machine runs its own process and boards pass from machine to machine through a SMEMA-style handoff. Generic machine models with dimensions and process data typical of each machine class; no brands.
 
-**Live:** https://sergiudanstan.github.io/smt-factory/
+**[Open the factory suite](https://sergiudanstan.github.io/smt-factory/)** · [Release history](https://github.com/sergiudanstan/smt-factory/releases)
+
+![Factory digital twin overview](img/factory.png)
+
+> Educational digital twin. Machines, KPIs, process parameters and handoffs are generic simulation models; they are not validated manufacturing instructions, real MES/PLC integration, or equipment safety certification.
+
+## Process overview
+
+```mermaid
+flowchart LR
+  A[Board handling] --> B[Paste printer]
+  B --> C[SPI]
+  C --> D[Placement]
+  D --> E[Reflow]
+  E --> F[AOI]
+  F --> G[Unload and buffer]
+```
+
+The two-line factory combines the same process models, simulated handoffs and plant-level views. Explore one machine separately, then the whole plant to compare cycle and state behavior.
+
+## Quick start
+
+Download a tagged source archive, extract it, then open `index.html`. The built simulation pages are self-contained and use vendored Three.js, so no internet connection is required after download. A WebGL-capable browser is required.
+
+For a local HTTP server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/`.
 
 ## Pages
 
@@ -51,6 +81,10 @@ python3 build.py printer aoi            # selected pages
 python3 -I tools/check.py dist/printer.html --ff 120    # headless check, exits 1 on a page error
 ```
 
-`tools/check.py` needs Google Chrome and Python Playwright (`pip install -r .github/requirements-test.txt`). It loads a page with software WebGL, optionally fast-forwards the simulation (`--ff` sim-seconds), prints a JSON summary of `window.__sim`, and can take screenshots (`--shot`, `--views`). `tools/thumbs.py` additionally needs Pillow.
+`tools/check.py` needs Google Chrome and Python Playwright (`python -m pip install --require-hashes -r .github/requirements-test.txt`). It loads a page with software WebGL, optionally fast-forwards the simulation (`--ff` sim-seconds), prints a JSON summary of `window.__sim`, and can take screenshots (`--shot`, `--views`). `tools/thumbs.py` additionally needs Pillow.
 
 CI rebuilds `dist/`, fails if it differs from what is committed, and runs `tools/check.py` on every page. See [CONTRIBUTING.md](CONTRIBUTING.md) for branches and releases, [SECURITY.md](SECURITY.md) for reporting vulnerabilities, and [CHANGELOG.md](CHANGELOG.md) for history.
+
+## License and credits
+
+Project license: [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for vendored components.
